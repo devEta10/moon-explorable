@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why Moon Shape Changes?</title>
+<style>body{font-family:Arial;text-align:center;background:#eef2ff}canvas{border:3px solid black}input{width:300px}</style>
+</head>
+<body>
+ <h1>Why Moon Shape Changes?</h1>
+ <p>Move slider. Moon goes around Earth, sunlight part we see changes.</p>
+ <canvas id="moon" width="300" height="300"></canvas>
+ <br>
+ <input id="day" type="range" min="0" max="29" value="0" oninput="draw()"   
+<p>Moon shape not change.Sun light part we see changes, so new, half, fullmoon.</p>
+ <p id="name"></p>
+<script>
+let c=document.getElementById("moon").getContext("2d");
+function draw(){
+    let d=+document.getElementById("day").value;
+    c.fillStyle="#101040";c.fillRect(0,0,300,300);
+    c.fillStyle="white";c.beginPath();c.arc(150,150,80,0,7);c.fill();
+    c.fillStyle="#101040";c.beginPath();c.arc(150+Math.cos(d/29*6.28)*80,150,75,0,7);c.fill();
+    document.getElementById("name").innerText="Day "+d;
+}
+draw();
+</script>    
+</body>
+</html>
